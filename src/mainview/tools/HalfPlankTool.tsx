@@ -3,7 +3,8 @@ import { costReal, halfPlankPvp } from "../../core/halfPlank";
 import { HalfPlankDiagram } from "../components/HalfPlankDiagram";
 import { NumberField } from "../components/NumberField";
 import { Panel } from "../components/Panel";
-import { ResultDisplay } from "../components/ResultDisplay";
+import { Stat } from "../components/Stat";
+import { TotalsBar } from "../components/TotalsBar";
 import { formatMoney, toNumber } from "../components/format";
 
 type Props = { initialCost?: string; initialDiscount?: string };
@@ -17,20 +18,17 @@ export function HalfPlankTool({ initialCost = "", initialDiscount = "" }: Props)
 	const pvp = halfPlankPvp(real);
 
 	return (
-		<div className="grid gap-5 lg:grid-cols-2">
-			{/* Result first on narrow windows so it is never below the fold. */}
-			<div className="order-first lg:order-none lg:col-start-2 lg:row-start-2">
-				<ResultDisplay label="PVP medio tablero" value={formatMoney(pvp, 4)} />
-			</div>
-			<div className="lg:row-span-2 lg:row-start-1">
+		<div className="flex h-full min-h-0 flex-col gap-4">
+			<TotalsBar columns="grid-cols-[minmax(max-content,1fr)_minmax(max-content,1.5fr)]">
+				<Stat id="real-cost" label="Costo real" value={formatMoney(real, 4)} />
+				<Stat id="half-pvp" label="PVP medio tablero" value={formatMoney(pvp, 4)} highlight />
+			</TotalsBar>
+			<div className="grid min-h-0 flex-1 gap-4 min-[900px]:grid-cols-[auto_minmax(0,1fr)]">
 				<Panel title="Tablero entero">
-					<NumberField id="cost" label="Costo" value={cost} onChange={setCost} unit="$" />
-					<NumberField id="discount" label="Descuento" value={discount} onChange={setDiscount} unit="%" max={100} />
-					<NumberField id="real-cost" label="Costo real" value={formatMoney(real, 4)} readOnly />
+					<NumberField id="cost" label="Costo" unit="$" value={cost} onChange={setCost} />
+					<NumberField id="discount" label="Descuento" unit="%" value={discount} onChange={setDiscount} max={100} />
 				</Panel>
-			</div>
-			<div className="lg:col-start-2 lg:row-start-1">
-				<Panel title="Medio tablero">
+				<Panel title="Medio tablero" grow>
 					<HalfPlankDiagram />
 				</Panel>
 			</div>

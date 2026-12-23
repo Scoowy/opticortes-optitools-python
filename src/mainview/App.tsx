@@ -84,7 +84,7 @@ function App() {
 					</nav>
 				) : null}
 
-				<main className="flex-1 overflow-auto p-6">
+				<main className="min-h-0 flex-1 overflow-auto p-4">
 					{state.tabs.length === 0 ? (
 						<div className="fade-in mx-auto max-w-3xl pt-10">
 							<h1 className="text-3xl font-bold">Bienvenido</h1>
@@ -107,7 +107,7 @@ function App() {
 					) : (
 						// All tabs stay mounted (hidden) so their inputs survive tab switches.
 						state.tabs.map((tab) => (
-							<div key={tab.id} hidden={tab.id !== state.activeId} className="fade-in mx-auto max-w-5xl">
+							<div key={tab.id} hidden={tab.id !== state.activeId} className="fade-in mx-auto h-full max-w-6xl">
 								{tab.tool === "priceM2" ? <PriceM2Tool /> : <HalfPlankTool />}
 							</div>
 						))

@@ -30,7 +30,7 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 
 	if (!plan) {
 		return (
-			<div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-line text-sm text-muted">
+			<div className="flex h-full min-h-32 w-full items-center justify-center rounded-xl border border-dashed border-line text-sm text-muted">
 				Ingresa el largo y ancho del tablero para ver el plano de corte.
 			</div>
 		);
@@ -41,8 +41,8 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 	const y0 = PAD.top;
 
 	return (
-		<figure>
-			<svg viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} role="img" aria-label="Plano de corte" className="w-full">
+		<figure className="flex h-full min-h-0 w-full flex-col">
+			<svg viewBox={`0 0 ${VIEW.width} ${VIEW.height}`} role="img" aria-label="Plano de corte" className="min-h-0 w-full flex-1">
 				<WoodDefs />
 				<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="var(--color-wood)" />
 				<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="url(#grain)" />
@@ -94,7 +94,7 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 					{formatNumber(plankWidth, 0)} cm
 				</text>
 			</svg>
-			<figcaption className="mt-1 text-center text-sm text-muted">
+			<figcaption className="mt-1 shrink-0 text-center text-sm text-muted">
 				{plan.fits
 					? piece
 						? `La pieza usa el ${formatNumber(plan.usedPercent, 1)} % del tablero.`

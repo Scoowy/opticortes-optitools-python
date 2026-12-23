@@ -1,6 +1,6 @@
 export function HalfPlankDiagram() {
 	return (
-		<svg viewBox="0 0 240 110" role="img" aria-label="Tablero dividido a la mitad" className="mx-auto w-full max-w-xs">
+		<svg viewBox="0 0 240 110" role="img" aria-label="Tablero dividido a la mitad" className="mx-auto max-h-full min-h-0 w-full max-w-xs flex-1">
 			<defs>
 				<pattern id="grain-half" width="14" height="6" patternUnits="userSpaceOnUse">
 					<path d="M0 3 Q 3.5 0.5 7 3 T 14 3" fill="none" stroke="var(--color-wood-grain)" strokeWidth="0.7" />

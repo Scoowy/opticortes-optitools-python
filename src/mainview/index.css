@@ -1,40 +1,47 @@
 @import "tailwindcss";
 
-/* Design tokens ("taller de precisión": warm wood + amber).
+/* Design tokens. Base palette from the OptiTools logo:
+   #202021 / #f1f3f5 / #979b9f (greys), #21d3d9 (cyan), #bc1421 (red).
+   - brand: cyan used as a FILL (always with dark text on top).
+   - accent: cyan used as TEXT/icons/borders (darker on light backgrounds for contrast).
+   - cut: red used as a FILL for the cut piece (white text on top).
    Dark values switch automatically with the OS theme. */
 @theme {
-	--color-brand: #9a4f12;
-	--color-brand-dark: #7a3d0b;
-	--color-on-brand: #ffffff;
-	--color-page: #f6f2ec;
-	--color-surface: #fffdfa;
-	--color-surface-alt: #efe8de;
-	--color-line: #ddd2c3;
-	--color-ink: #2a2118;
-	--color-muted: #7a6a58;
-	--color-wood: #d9b98a;
-	--color-wood-grain: #b8935f;
-	--color-wood-edge: #8b6a3e;
-	--color-sidebar: #2a2118;
-	--color-sidebar-ink: #f3ebe0;
+	--color-brand: #21d3d9;
+	--color-brand-dark: #17aeb4;
+	--color-on-brand: #202021;
+	--color-accent: #0b7a80;
+	--color-cut: #bc1421;
+	--color-cut-dark: #8f0f19;
+	--color-on-cut: #ffffff;
+	--color-page: #f1f3f5;
+	--color-surface: #ffffff;
+	--color-surface-alt: #e6e9ec;
+	--color-line: #d3d7db;
+	--color-ink: #202021;
+	--color-muted: #62666b;
+	--color-board: #c9cdd1;
+	--color-board-grain: #a9adb2;
+	--color-board-edge: #7b8086;
+	--color-sidebar: #202021;
+	--color-sidebar-ink: #f1f3f5;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--color-brand: #e0903f;
-		--color-brand-dark: #c97a2b;
-		--color-on-brand: #1a1208;
-		--color-page: #17130f;
-		--color-surface: #211b15;
-		--color-surface-alt: #2b231b;
-		--color-line: #3a3025;
-		--color-ink: #f3ebe0;
-		--color-muted: #b3a28d;
-		--color-wood: #6b5234;
-		--color-wood-grain: #856841;
-		--color-wood-edge: #a8854f;
-		--color-sidebar: #0f0c09;
-		--color-sidebar-ink: #f3ebe0;
+		--color-accent: #21d3d9;
+		--color-cut-dark: #ff7a85;
+		--color-page: #161617;
+		--color-surface: #202021;
+		--color-surface-alt: #2a2b2d;
+		--color-line: #38393c;
+		--color-ink: #f1f3f5;
+		--color-muted: #979b9f;
+		--color-board: #3d4044;
+		--color-board-grain: #4b4f54;
+		--color-board-edge: #979b9f;
+		--color-sidebar: #0f0f10;
+		--color-sidebar-ink: #f1f3f5;
 	}
 }
 

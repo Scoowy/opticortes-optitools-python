@@ -18,7 +18,7 @@ function WoodDefs() {
 	return (
 		<defs>
 			<pattern id="grain" width="14" height="6" patternUnits="userSpaceOnUse">
-				<path d="M0 3 Q 3.5 0.5 7 3 T 14 3" fill="none" stroke="var(--color-wood-grain)" strokeWidth="0.7" />
+				<path d="M0 3 Q 3.5 0.5 7 3 T 14 3" fill="none" stroke="var(--color-board-grain)" strokeWidth="0.7" />
 			</pattern>
 		</defs>
 	);
@@ -49,9 +49,9 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 				{plan && plank ? (
 				<svg width={area.width} height={area.height} role="img" aria-label="Plano de corte" className="absolute inset-0 block">
 					<WoodDefs />
-					<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="var(--color-wood)" />
+					<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="var(--color-board)" />
 					<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="url(#grain)" />
-					<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="none" stroke="var(--color-wood-edge)" strokeWidth="1.5" />
+					<rect x={x0} y={y0} width={plank.width} height={plank.height} rx="4" fill="none" stroke="var(--color-board-edge)" strokeWidth="1.5" />
 
 					{piece ? (
 						<g>
@@ -61,9 +61,9 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 								width={piece.width}
 								height={piece.height}
 								rx="2"
-								fill="var(--color-brand)"
+								fill="var(--color-cut)"
 								fillOpacity="0.88"
-								stroke="var(--color-brand-dark)"
+								stroke="var(--color-cut-dark)"
 								strokeWidth="1.5"
 								strokeDasharray="5 3"
 							/>
@@ -75,7 +75,7 @@ export function CutPlanDiagram({ plankLarge, plankWidth, pieceLarge, pieceWidth 
 									dominantBaseline="middle"
 									fontSize={fontSize}
 									fontWeight="600"
-									fill="var(--color-on-brand)"
+									fill="var(--color-on-cut)"
 								>
 									{plan.rotated ? "Pieza (girada)" : "Pieza"}
 								</text>

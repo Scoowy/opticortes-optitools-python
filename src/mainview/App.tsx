@@ -65,7 +65,7 @@ function App() {
 									role="tab"
 									aria-selected={active}
 									className={`flex items-center gap-2 rounded-t-lg border border-b-0 px-3 py-1.5 text-sm transition-colors ${
-										active ? "border-line bg-page font-semibold text-brand" : "border-transparent text-muted hover:text-ink"
+										active ? "border-line bg-page font-semibold text-accent" : "border-transparent text-muted hover:text-ink"
 									}`}
 								>
 									<button onClick={() => setState((s) => ({ ...s, activeId: tab.id }))}>
@@ -95,9 +95,9 @@ function App() {
 										key={tool}
 										data-testid="tool-card"
 										onClick={() => open(tool)}
-										className="flex flex-col items-start justify-start rounded-2xl border border-line bg-surface p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+										className="flex flex-col items-start justify-start rounded-2xl border border-line bg-surface p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-accent hover:shadow-md"
 									>
-										<ToolIcon tool={tool} className="mb-3 h-10 w-10 text-brand" />
+										<ToolIcon tool={tool} className="mb-3 h-10 w-10 text-accent" />
 										<div className="text-lg font-semibold">{TOOLS[tool].title}</div>
 										<p className="mt-1 text-sm text-muted">{TOOLS[tool].description}</p>
 									</button>

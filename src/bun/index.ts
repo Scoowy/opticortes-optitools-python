@@ -23,15 +23,15 @@ async function getMainViewUrl(): Promise<string> {
 // Create the main application window
 const url = await getMainViewUrl();
 
-const mainWindow = new BrowserWindow({
-	title: "React + Tailwind + Vite",
+new BrowserWindow({
+	title: "OptiTools",
 	url,
 	frame: {
-		width: 900,
+		width: 1000,
 		height: 700,
 		x: 200,
 		y: 200,
 	},
 });
 
-console.log("React Tailwind Vite app started!");
+console.log("OptiTools started");

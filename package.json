@@ -1,6 +1,7 @@
 {
 	"name": "optitools",
 	"version": "2.0.0-dev",
+	"author": "Juan Gahona - @Scoowy",
 	"description": "OptiTools: calculation tools for OptiCortes (Electrobun + React)",
 	"scripts": {
 		"test": "bun test"

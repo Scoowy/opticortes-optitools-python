@@ -1,113 +1,94 @@
 import { useState } from "react";
+import pkg from "../../package.json";
+import halfPlankIcon from "./assets/HalfPlankPrice-Icon.png";
+import priceM2Icon from "./assets/SquareMeterPrice-Icon.png";
+import { AboutDialog } from "./components/AboutDialog";
+import { type ToolId, closeTab, emptyTabs, openTab } from "./tabs";
+import { HalfPlankTool } from "./tools/HalfPlankTool";
+import { PriceM2Tool } from "./tools/PriceM2Tool";
+
+const TOOLS: Record<ToolId, { title: string; icon: string }> = {
+	priceM2: { title: "Precio por m²", icon: priceM2Icon },
+	halfPlank: { title: "Media plancha", icon: halfPlankIcon },
+};
 
 function App() {
-	const [count, setCount] = useState(0);
+	const [state, setState] = useState(emptyTabs);
+	const [aboutOpen, setAboutOpen] = useState(false);
 
 	return (
-		<div className="min-h-screen bg-linear-to-br from-indigo-500 to-purple-600 text-gray-900">
-			<div className="container mx-auto px-4 py-10 max-w-3xl">
-				<h1 className="text-5xl font-bold text-center text-white mb-2 drop-shadow-lg">
-					React + Tailwind + Vite
-				</h1>
-				<p className="text-xl text-center text-white/90 mb-10">
-					A fast Electrobun app with hot module replacement
-				</p>
+		<div className="flex h-screen flex-col bg-page text-ink">
+			<header className="flex items-center gap-2 border-b border-line bg-surface px-4 py-2">
+				<span className="mr-3 text-lg font-bold text-brand">OptiTools</span>
+				{(Object.keys(TOOLS) as ToolId[]).map((tool) => (
+					<button
+						key={tool}
+						onClick={() => setState((s) => openTab(s, tool))}
+						className="flex items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm font-medium hover:bg-surface-alt"
+					>
+						<img src={TOOLS[tool].icon} alt="" className="h-5 w-5" />
+						{TOOLS[tool].title}
+					</button>
+				))}
+				<button
+					onClick={() => setAboutOpen(true)}
+					className="ml-auto rounded-lg px-3 py-1.5 text-sm text-muted hover:bg-surface-alt"
+				>
+					Acerca de
+				</button>
+			</header>
 
-				<div className="bg-white rounded-xl shadow-xl p-8 mb-8">
-					<h2 className="text-2xl font-semibold text-indigo-600 mb-4">
-						Interactive Counter
-					</h2>
-					<p className="mb-4 text-gray-600">
-						Click the button below to test React state. With HMR enabled, you
-						can edit this component and see changes instantly without losing
-						state.
+			{state.tabs.length > 0 ? (
+				<nav className="flex gap-1 overflow-x-auto border-b border-line bg-surface-alt px-3 pt-2" role="tablist">
+					{state.tabs.map((tab) => {
+						const active = tab.id === state.activeId;
+						return (
+							<div
+								key={tab.id}
+								role="tab"
+								aria-selected={active}
+								className={`flex items-center gap-2 rounded-t-lg border border-b-0 px-3 py-1.5 text-sm ${
+									active ? "border-line bg-page font-semibold" : "border-transparent text-muted"
+								}`}
+							>
+								<button onClick={() => setState((s) => ({ ...s, activeId: tab.id }))}>
+									{TOOLS[tab.tool].title}
+								</button>
+								<button
+									aria-label={`Cerrar ${TOOLS[tab.tool].title}`}
+									onClick={() => setState((s) => closeTab(s, tab.id))}
+									className="rounded px-1 hover:bg-line"
+								>
+									×
+								</button>
+							</div>
+						);
+					})}
+				</nav>
+			) : null}
+
+			<main className="flex-1 overflow-auto p-5">
+				{state.tabs.length === 0 ? (
+					<p className="mt-20 text-center text-muted">
+						Elige una herramienta de la barra superior para empezar.
 					</p>
-					<div className="flex items-center gap-4">
-						<button
-							onClick={() => setCount((c) => c + 1)}
-							className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg"
-						>
-							Count: {count}
-						</button>
-						<button
-							onClick={() => setCount(0)}
-							className="px-4 py-3 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 transition-colors"
-						>
-							Reset
-						</button>
-					</div>
-				</div>
+				) : (
+					// All tabs stay mounted (hidden) so their inputs survive tab switches.
+					state.tabs.map((tab) => (
+						<div key={tab.id} hidden={tab.id !== state.activeId}>
+							{tab.tool === "priceM2" ? <PriceM2Tool /> : <HalfPlankTool />}
+						</div>
+					))
+				)}
+			</main>
 
-				<div className="bg-white rounded-xl shadow-xl p-8 mb-8">
-					<h2 className="text-2xl font-semibold text-indigo-600 mb-4">
-						Getting Started
-					</h2>
-					<ul className="space-y-3 text-gray-700">
-						<li className="flex items-start gap-2">
-							<span className="text-indigo-500 font-bold">1.</span>
-							<span>
-								Run{" "}
-								<code className="bg-gray-100 px-2 py-1 rounded text-sm">
-									hutch run dev
-								</code>{" "}
-								for development without HMR
-							</span>
-						</li>
-						<li className="flex items-start gap-2">
-							<span className="text-indigo-500 font-bold">2.</span>
-							<span>
-								Run{" "}
-								<code className="bg-gray-100 px-2 py-1 rounded text-sm">
-									hutch run dev:hmr
-								</code>{" "}
-								for development with hot reload
-							</span>
-						</li>
-						<li className="flex items-start gap-2">
-							<span className="text-indigo-500 font-bold">3.</span>
-							<span>
-								Run{" "}
-								<code className="bg-gray-100 px-2 py-1 rounded text-sm">
-									hutch run build:canary
-								</code>{" "}
-								to build for production
-							</span>
-						</li>
-					</ul>
-				</div>
-
-				<div className="bg-white rounded-xl shadow-xl p-8">
-					<h2 className="text-2xl font-semibold text-indigo-600 mb-4">Stack</h2>
-					<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-						<div className="text-center p-4 bg-gray-50 rounded-lg">
-							<div className="text-3xl mb-2">⚡</div>
-							<div className="font-medium">Electrobun</div>
-						</div>
-						<div className="text-center p-4 bg-gray-50 rounded-lg">
-							<div className="text-3xl mb-2">⚛️</div>
-							<div className="font-medium">React</div>
-						</div>
-						<div className="text-center p-4 bg-gray-50 rounded-lg">
-							<div className="text-3xl mb-2">🎨</div>
-							<div className="font-medium">Tailwind</div>
-						</div>
-						<div className="text-center p-4 bg-gray-50 rounded-lg">
-							<div className="text-3xl mb-2">🔥</div>
-							<div className="font-medium">Vite HMR</div>
-						</div>
-					</div>
-				</div>
-
-				<div className="text-center text-white/80 mt-10 p-6 bg-white/10 rounded-lg backdrop-blur-sm">
-					<p>
-						Edit{" "}
-						<code className="bg-white/20 px-2 py-1 rounded text-sm">
-							src/mainview/App.tsx
-						</code>{" "}
-						and save to see HMR in action
-					</p>
-				</div>
-			</div>
+			{aboutOpen ? (
+				<AboutDialog
+					version={pkg.version}
+					author={pkg.author}
+					onClose={() => setAboutOpen(false)}
+				/>
+			) : null}
 		</div>
 	);
 }

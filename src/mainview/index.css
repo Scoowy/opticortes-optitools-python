@@ -5,44 +5,38 @@
    - brand: cyan used as a FILL (always with dark text on top).
    - accent: cyan used as TEXT/icons/borders (darker on light backgrounds for contrast).
    - cut: red used as a FILL for the cut piece (white text on top).
-   Dark values switch automatically with the OS theme. */
+   Every themed token is light-dark(<light>, <dark>). `color-scheme` picks the side:
+   the OS by default, or the user's choice through data-theme (see theme.ts). */
+:root {
+	color-scheme: light dark;
+}
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
 @theme {
 	--color-brand: #21d3d9;
 	--color-brand-dark: #17aeb4;
 	--color-on-brand: #202021;
-	--color-accent: #0b7a80;
-	--color-cut: #bc1421;
-	--color-cut-dark: #8f0f19;
 	--color-on-cut: #ffffff;
-	--color-page: #f1f3f5;
-	--color-surface: #ffffff;
-	--color-surface-alt: #e6e9ec;
-	--color-line: #d3d7db;
-	--color-ink: #202021;
-	--color-muted: #62666b;
-	--color-board: #c9cdd1;
-	--color-board-grain: #a9adb2;
-	--color-board-edge: #7b8086;
-	--color-sidebar: #202021;
-	--color-sidebar-ink: #f1f3f5;
-}
+	--color-cut: #bc1421;
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-accent: #21d3d9;
-		--color-cut-dark: #ff7a85;
-		--color-page: #161617;
-		--color-surface: #202021;
-		--color-surface-alt: #2a2b2d;
-		--color-line: #38393c;
-		--color-ink: #f1f3f5;
-		--color-muted: #979b9f;
-		--color-board: #3d4044;
-		--color-board-grain: #4b4f54;
-		--color-board-edge: #979b9f;
-		--color-sidebar: #0f0f10;
-		--color-sidebar-ink: #f1f3f5;
-	}
+	--color-accent: light-dark(#0b7a80, #21d3d9);
+	--color-cut-dark: light-dark(#8f0f19, #ff7a85);
+	--color-page: light-dark(#f1f3f5, #161617);
+	--color-surface: light-dark(#ffffff, #202021);
+	--color-surface-alt: light-dark(#e6e9ec, #2a2b2d);
+	--color-line: light-dark(#d3d7db, #38393c);
+	--color-ink: light-dark(#202021, #f1f3f5);
+	--color-muted: light-dark(#62666b, #979b9f);
+	--color-board: light-dark(#c9cdd1, #3d4044);
+	--color-board-grain: light-dark(#a9adb2, #4b4f54);
+	--color-board-edge: light-dark(#7b8086, #979b9f);
+	--color-sidebar: light-dark(#202021, #0f0f10);
+	--color-sidebar-ink: #f1f3f5;
 }
 
 body {

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import pkg from "../../package.json";
 import logo from "./assets/OptiTool-Icon.png";
 import { ToolIcon } from "./components/ToolIcon";
 import { AboutDialog } from "./components/AboutDialog";
+import { ThemeSelector } from "./components/ThemeSelector";
+import { type ThemeMode, applyTheme, loadTheme, saveTheme } from "./theme";
 import { type ToolId, closeTab, emptyTabs, openTab } from "./tabs";
 import { HalfPlankTool } from "./tools/HalfPlankTool";
 import { PriceM2Tool } from "./tools/PriceM2Tool";
@@ -22,6 +24,14 @@ const TOOL_IDS = Object.keys(TOOLS) as ToolId[];
 function App() {
 	const [state, setState] = useState(emptyTabs);
 	const [aboutOpen, setAboutOpen] = useState(false);
+	const [theme, setTheme] = useState<ThemeMode>(() =>
+		typeof localStorage === "undefined" ? "system" : loadTheme(localStorage),
+	);
+	const changeTheme = (mode: ThemeMode) => {
+		setTheme(mode);
+		saveTheme(localStorage, mode);
+	};
+	useEffect(() => applyTheme(theme, document.documentElement), [theme]);
 	const open = (tool: ToolId) => setState((s) => openTab(s, tool));
 
 	return (
@@ -46,9 +56,12 @@ function App() {
 						</button>
 					))}
 				</nav>
+				<div className="mt-auto">
+					<ThemeSelector mode={theme} onChange={changeTheme} />
+				</div>
 				<button
 					onClick={() => setAboutOpen(true)}
-					className="mt-auto rounded-lg px-3 py-2 text-left text-sm opacity-60 transition hover:bg-white/10 hover:opacity-100"
+					className="mt-2 rounded-lg px-3 py-2 text-left text-sm opacity-60 transition hover:bg-white/10 hover:opacity-100"
 				>
 					Acerca de · v{pkg.version}
 				</button>

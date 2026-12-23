@@ -19,3 +19,18 @@ describe("App", () => {
 		expect(html).not.toContain('role="tablist"');
 	});
 });
+
+describe("theme selector", () => {
+	const html = renderToStaticMarkup(<App />);
+
+	test("offers light, dark and system modes", () => {
+		for (const label of ["Claro", "Oscuro", "Sistema"]) {
+			expect(html).toContain(`aria-label="${label}"`);
+		}
+	});
+
+	test("system is selected by default", () => {
+		expect(html).toMatch(/aria-label="Sistema"[^>]*aria-pressed="true"/);
+		expect(html).toMatch(/aria-label="Claro"[^>]*aria-pressed="false"/);
+	});
+});

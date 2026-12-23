@@ -1,40 +1,35 @@
 # OptiTools
 
-Proyecto de desarrollo de un conjunto de herramientas que faciliten el cálculo y procesos básicos más usados dentro de 
-la empresa **OptiCortes**.
+Set of calculation tools for **OptiCortes** (plank price per m², half-plank pricing).
+
+Version 2 is a rewrite of the original PyQt5 app using
+[Electrobun](https://electrobun.dev) + React + Tailwind. The legacy Python version
+lives at the tag `legacy-python-v1.1.0`.
+
+## Structure
+
+- `src/core/`: pure calculation logic (no UI, full precision, covered by tests).
+- `src/mainview/`: React UI.
+- `src/bun/`: Electrobun main process.
 
 ## Commands
-### Compilar arcivos `.ui -> .py`
 
-Comando que compila un archivo `.ui` generado por QtDesigner a un archivo `.py`.
-
-```commandline
-pyuic5 .\path\to\file.ui -o .\out\path\file.py
+```sh
+hutch run install     # install dependencies
+bun test              # run unit tests
+hutch run dev:hmr     # development with hot reload
+hutch run build       # production build
 ```
 
-### Compilar arcivos `.qrc -> .py`
+Calculations use full precision; rounding is applied only when displaying values.
 
-Comando que compila un archivo `resources.qrc` generado por QtDesigner a un archivo `resources.py`.
+## Build (Windows)
 
-```commandline
-pysrc5 .\path\to\resources.qrc -o .\out\path\resources.py
-```
+`hutch run build` creates the stable installer under `build/` (`OptiTools-Setup-*.exe`
+inside the generated zip). `hutch run build:canary` creates a canary build.
+Installers are not code-signed, so Windows SmartScreen may show a warning.
 
-### Build `.exe`
+## Tools
 
-Comando que compila y genera el ejecutable de la aplicación en formato `.exe`.
-
-```commandline
-pyinstaller --noconfirm --log-level=WARN ^
-    --onedir --noconsole --clean ^
-    --name=OptiTools ^
-    --add-data="README.md;." ^
-    --icon=.\imgs\OptiTool-Icon.ico ^
-    .\AppGraphic.py
-```
-
-o, ejecutar `build-command.bat`, el cual contiene las instrucciones anteriores.
-
-```commandline
-build-command.bat
-```
+- **Precio por m²**: plank area (cm → m²), price per m², and piece PVP.
+- **Media plancha**: real cost after discount and half-plank PVP.

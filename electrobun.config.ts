@@ -2,9 +2,9 @@ import type { ElectrobunConfig } from "electrobun";
 
 export default {
 	app: {
-		name: "react-tailwind-vite",
-		identifier: "reacttailwindvite.electrobun.dev",
-		version: "0.0.1",
+		name: "OptiTools",
+		identifier: "ec.opticortes.optitools",
+		version: "2.0.0",
 	},
 	build: {
 		mainProcess: "bun",
@@ -25,6 +25,7 @@ export default {
 			bundleCEF: false,
 		},
 		win: {
+			icon: "imgs/OptiTool-Icon.ico",
 			bundleCEF: false,
 		},
 	},

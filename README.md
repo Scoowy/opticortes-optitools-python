@@ -22,3 +22,14 @@ hutch run build       # production build
 ```
 
 Calculations use full precision; rounding is applied only when displaying values.
+
+## Build (Windows)
+
+`hutch run build` creates the stable installer under `build/` (`OptiTools-Setup-*.exe`
+inside the generated zip). `hutch run build:canary` creates a canary build.
+Installers are not code-signed, so Windows SmartScreen may show a warning.
+
+## Tools
+
+- **Precio por m²**: plank area (cm → m²), price per m², and piece PVP.
+- **Media plancha**: real cost after discount and half-plank PVP.

@@ -8,21 +8,16 @@ type NumberFieldProps = {
 	max?: number;
 };
 
-export function NumberField({
-	id,
-	label,
-	value,
-	onChange,
-	readOnly = false,
-	unit,
-	max,
-}: NumberFieldProps) {
+const BASE =
+	"w-full rounded-lg border px-3 py-2 text-lg tabular-nums transition-colors";
+
+export function NumberField({ id, label, value, onChange, readOnly = false, unit, max }: NumberFieldProps) {
 	return (
 		<div className="flex flex-col gap-1">
-			<label htmlFor={id} className="text-sm font-medium text-muted">
+			<label htmlFor={id} className="text-xs font-semibold uppercase tracking-wide text-muted">
 				{label}
 			</label>
-			<div className="flex items-center gap-2">
+			<div className="relative">
 				{readOnly ? (
 					<input
 						id={id}
@@ -30,7 +25,7 @@ export function NumberField({
 						value={value}
 						readOnly
 						tabIndex={-1}
-						className="w-full rounded-lg border border-line bg-surface-alt px-3 py-2 text-lg font-semibold text-ink tabular-nums"
+						className={`${BASE} border-transparent bg-surface-alt pr-12 font-semibold text-ink`}
 					/>
 				) : (
 					<input
@@ -41,11 +36,16 @@ export function NumberField({
 						max={max}
 						step="any"
 						value={value}
+						placeholder="0"
 						onChange={(e) => onChange?.(e.target.value)}
-						className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-lg text-ink tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
+						className={`${BASE} border-line bg-surface pr-12 text-ink placeholder:text-muted/50 hover:border-brand/60 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/25`}
 					/>
 				)}
-				{unit ? <span className="w-8 text-sm text-muted">{unit}</span> : null}
+				{unit ? (
+					<span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-muted">
+						{unit}
+					</span>
+				) : null}
 			</div>
 		</div>
 	);

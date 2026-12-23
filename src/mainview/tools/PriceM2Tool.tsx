@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { squareMeters } from "../../core/geometry";
 import { piecePvp, pricePerM2 } from "../../core/priceM2";
+import { CutPlanDiagram } from "../components/CutPlanDiagram";
 import { NumberField } from "../components/NumberField";
 import { Panel } from "../components/Panel";
 import { ResultDisplay } from "../components/ResultDisplay";
@@ -34,20 +35,32 @@ export function PriceM2Tool({ initial }: { initial?: Partial<Inputs> }) {
 	const pvp = piecePvp(pieceM2, plankPm2);
 
 	return (
-		<div className="grid gap-5 md:grid-cols-2">
-			<Panel title="Tablero entero">
-				<NumberField id="plank-large" label="Largo" unit="cm" value={inputs.plankLarge} onChange={set("plankLarge")} />
-				<NumberField id="plank-width" label="Ancho" unit="cm" value={inputs.plankWidth} onChange={set("plankWidth")} />
-				<NumberField id="plank-pvp" label="PVP" unit="$" value={inputs.plankPvp} onChange={set("plankPvp")} />
-				<NumberField id="plank-m2" label="Área" unit="m²" value={formatNumber(plankM2, 4)} readOnly />
-				<NumberField id="plank-pm2" label="Precio por m²" value={formatMoney(plankPm2, 4)} readOnly />
-			</Panel>
-			<Panel title="Pieza">
-				<NumberField id="piece-large" label="Largo" unit="cm" value={inputs.pieceLarge} onChange={set("pieceLarge")} />
-				<NumberField id="piece-width" label="Ancho" unit="cm" value={inputs.pieceWidth} onChange={set("pieceWidth")} />
-				<NumberField id="piece-m2" label="Área" unit="m²" value={formatNumber(pieceM2, 4)} readOnly />
+		<div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+			<div className="grid gap-5 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+				<Panel title="Tablero entero">
+					<NumberField id="plank-large" label="Largo" unit="cm" value={inputs.plankLarge} onChange={set("plankLarge")} />
+					<NumberField id="plank-width" label="Ancho" unit="cm" value={inputs.plankWidth} onChange={set("plankWidth")} />
+					<NumberField id="plank-pvp" label="PVP" unit="$" value={inputs.plankPvp} onChange={set("plankPvp")} />
+					<NumberField id="plank-m2" label="Área" unit="m²" value={formatNumber(plankM2, 4)} readOnly />
+					<NumberField id="plank-pm2" label="Precio por m²" value={formatMoney(plankPm2, 4)} readOnly />
+				</Panel>
+				<Panel title="Pieza">
+					<NumberField id="piece-large" label="Largo" unit="cm" value={inputs.pieceLarge} onChange={set("pieceLarge")} />
+					<NumberField id="piece-width" label="Ancho" unit="cm" value={inputs.pieceWidth} onChange={set("pieceWidth")} />
+					<NumberField id="piece-m2" label="Área" unit="m²" value={formatNumber(pieceM2, 4)} readOnly />
+				</Panel>
+			</div>
+			<div className="flex flex-col gap-5">
+				<Panel title="Plano de corte">
+					<CutPlanDiagram
+						plankLarge={toNumber(inputs.plankLarge)}
+						plankWidth={toNumber(inputs.plankWidth)}
+						pieceLarge={toNumber(inputs.pieceLarge)}
+						pieceWidth={toNumber(inputs.pieceWidth)}
+					/>
+				</Panel>
 				<ResultDisplay label="PVP de la pieza" value={formatMoney(pvp, 2)} />
-			</Panel>
+			</div>
 		</div>
 	);
 }

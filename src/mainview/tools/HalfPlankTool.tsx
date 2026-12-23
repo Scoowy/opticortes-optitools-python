@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { costReal, halfPlankPvp } from "../../core/halfPlank";
+import { HalfPlankDiagram } from "../components/HalfPlankDiagram";
 import { NumberField } from "../components/NumberField";
 import { Panel } from "../components/Panel";
 import { ResultDisplay } from "../components/ResultDisplay";
@@ -16,27 +17,18 @@ export function HalfPlankTool({ initialCost = "", initialDiscount = "" }: Props)
 	const pvp = halfPlankPvp(real);
 
 	return (
-		<div className="grid gap-5 md:grid-cols-2">
+		<div className="grid gap-5 lg:grid-cols-2">
 			<Panel title="Tablero entero">
 				<NumberField id="cost" label="Costo" value={cost} onChange={setCost} unit="$" />
-				<NumberField
-					id="discount"
-					label="Descuento"
-					value={discount}
-					onChange={setDiscount}
-					unit="%"
-					max={100}
-				/>
-				<NumberField
-					id="real-cost"
-					label="Costo real"
-					value={formatMoney(real, 4)}
-					readOnly
-				/>
+				<NumberField id="discount" label="Descuento" value={discount} onChange={setDiscount} unit="%" max={100} />
+				<NumberField id="real-cost" label="Costo real" value={formatMoney(real, 4)} readOnly />
 			</Panel>
-			<Panel title="Medio tablero">
-				<ResultDisplay label="PVP" value={formatMoney(pvp, 4)} />
-			</Panel>
+			<div className="flex flex-col gap-5">
+				<Panel title="Medio tablero">
+					<HalfPlankDiagram />
+				</Panel>
+				<ResultDisplay label="PVP medio tablero" value={formatMoney(pvp, 4)} />
+			</div>
 		</div>
 	);
 }

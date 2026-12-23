@@ -27,8 +27,8 @@ new BrowserWindow({
 	title: "OptiTools",
 	url,
 	frame: {
-		width: 1000,
-		height: 700,
+		width: 1180,
+		height: 780,
 		x: 200,
 		y: 200,
 	},

@@ -18,16 +18,21 @@ export function HalfPlankTool({ initialCost = "", initialDiscount = "" }: Props)
 
 	return (
 		<div className="grid gap-5 lg:grid-cols-2">
-			<Panel title="Tablero entero">
-				<NumberField id="cost" label="Costo" value={cost} onChange={setCost} unit="$" />
-				<NumberField id="discount" label="Descuento" value={discount} onChange={setDiscount} unit="%" max={100} />
-				<NumberField id="real-cost" label="Costo real" value={formatMoney(real, 4)} readOnly />
-			</Panel>
-			<div className="flex flex-col gap-5">
+			{/* Result first on narrow windows so it is never below the fold. */}
+			<div className="order-first lg:order-none lg:col-start-2 lg:row-start-2">
+				<ResultDisplay label="PVP medio tablero" value={formatMoney(pvp, 4)} />
+			</div>
+			<div className="lg:row-span-2 lg:row-start-1">
+				<Panel title="Tablero entero">
+					<NumberField id="cost" label="Costo" value={cost} onChange={setCost} unit="$" />
+					<NumberField id="discount" label="Descuento" value={discount} onChange={setDiscount} unit="%" max={100} />
+					<NumberField id="real-cost" label="Costo real" value={formatMoney(real, 4)} readOnly />
+				</Panel>
+			</div>
+			<div className="lg:col-start-2 lg:row-start-1">
 				<Panel title="Medio tablero">
 					<HalfPlankDiagram />
 				</Panel>
-				<ResultDisplay label="PVP medio tablero" value={formatMoney(pvp, 4)} />
 			</div>
 		</div>
 	);

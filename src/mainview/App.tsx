@@ -1,23 +1,20 @@
 import { useState } from "react";
 import pkg from "../../package.json";
-import halfPlankIcon from "./assets/HalfPlankPrice-Icon.png";
 import logo from "./assets/OptiTool-Icon.png";
-import priceM2Icon from "./assets/SquareMeterPrice-Icon.png";
+import { ToolIcon } from "./components/ToolIcon";
 import { AboutDialog } from "./components/AboutDialog";
 import { type ToolId, closeTab, emptyTabs, openTab } from "./tabs";
 import { HalfPlankTool } from "./tools/HalfPlankTool";
 import { PriceM2Tool } from "./tools/PriceM2Tool";
 
-const TOOLS: Record<ToolId, { title: string; description: string; icon: string }> = {
+const TOOLS: Record<ToolId, { title: string; description: string }> = {
 	priceM2: {
 		title: "Precio por m²",
 		description: "Calcula el precio de una pieza a partir del tablero y ubícala en el plano de corte.",
-		icon: priceM2Icon,
 	},
 	halfPlank: {
 		title: "Media plancha",
 		description: "Costo real con descuento y PVP de medio tablero.",
-		icon: halfPlankIcon,
 	},
 };
 const TOOL_IDS = Object.keys(TOOLS) as ToolId[];
@@ -29,7 +26,7 @@ function App() {
 
 	return (
 		<div className="flex h-screen bg-page text-ink">
-			<aside className="flex w-60 shrink-0 flex-col bg-sidebar p-4 text-sidebar-ink">
+			<aside className="flex w-56 shrink-0 flex-col bg-sidebar p-4 text-sidebar-ink">
 				<div className="mb-6 flex items-center gap-3 px-1">
 					<img src={logo} alt="" className="h-9 w-9" />
 					<div>
@@ -44,7 +41,7 @@ function App() {
 							onClick={() => open(tool)}
 							className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium opacity-90 transition hover:bg-white/10 hover:opacity-100"
 						>
-							<img src={TOOLS[tool].icon} alt="" className="h-6 w-6" />
+							<ToolIcon tool={tool} className="h-6 w-6 text-brand" />
 							{TOOLS[tool].title}
 						</button>
 					))}
@@ -98,9 +95,9 @@ function App() {
 										key={tool}
 										data-testid="tool-card"
 										onClick={() => open(tool)}
-										className="rounded-2xl border border-line bg-surface p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
+										className="flex flex-col items-start justify-start rounded-2xl border border-line bg-surface p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
 									>
-										<img src={TOOLS[tool].icon} alt="" className="mb-3 h-10 w-10" />
+										<ToolIcon tool={tool} className="mb-3 h-10 w-10 text-brand" />
 										<div className="text-lg font-semibold">{TOOLS[tool].title}</div>
 										<p className="mt-1 text-sm text-muted">{TOOLS[tool].description}</p>
 									</button>

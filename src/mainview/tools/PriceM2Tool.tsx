@@ -36,7 +36,11 @@ export function PriceM2Tool({ initial }: { initial?: Partial<Inputs> }) {
 
 	return (
 		<div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-			<div className="grid gap-5 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+			{/* Result first on narrow windows so it is never below the fold. */}
+			<div className="order-first xl:order-none xl:col-start-2 xl:row-start-2">
+				<ResultDisplay label="PVP de la pieza" value={formatMoney(pvp, 2)} />
+			</div>
+			<div className="grid gap-5 sm:grid-cols-2 xl:row-span-2 xl:row-start-1 xl:grid-cols-1 2xl:grid-cols-2">
 				<Panel title="Tablero entero">
 					<NumberField id="plank-large" label="Largo" unit="cm" value={inputs.plankLarge} onChange={set("plankLarge")} />
 					<NumberField id="plank-width" label="Ancho" unit="cm" value={inputs.plankWidth} onChange={set("plankWidth")} />
@@ -50,7 +54,7 @@ export function PriceM2Tool({ initial }: { initial?: Partial<Inputs> }) {
 					<NumberField id="piece-m2" label="Área" unit="m²" value={formatNumber(pieceM2, 4)} readOnly />
 				</Panel>
 			</div>
-			<div className="flex flex-col gap-5">
+			<div className="xl:col-start-2 xl:row-start-1">
 				<Panel title="Plano de corte">
 					<CutPlanDiagram
 						plankLarge={toNumber(inputs.plankLarge)}
@@ -59,7 +63,6 @@ export function PriceM2Tool({ initial }: { initial?: Partial<Inputs> }) {
 						pieceWidth={toNumber(inputs.pieceWidth)}
 					/>
 				</Panel>
-				<ResultDisplay label="PVP de la pieza" value={formatMoney(pvp, 2)} />
 			</div>
 		</div>
 	);

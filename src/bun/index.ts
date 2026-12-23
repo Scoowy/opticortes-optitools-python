@@ -1,4 +1,5 @@
 import { BrowserWindow, Updater } from "electrobun/main";
+import { MIN_WINDOW_SIZE, clampToMin } from "./windowSize";
 
 const DEV_SERVER_PORT = 5173;
 const DEV_SERVER_URL = `http://localhost:${DEV_SERVER_PORT}`;
@@ -23,15 +24,21 @@ async function getMainViewUrl(): Promise<string> {
 // Create the main application window
 const url = await getMainViewUrl();
 
-new BrowserWindow({
+const win = new BrowserWindow({
 	title: "OptiTools",
 	url,
 	frame: {
-		width: 1000,
-		height: 700,
+		width: 1180,
+		height: 780,
 		x: 200,
 		y: 200,
 	},
+});
+
+// Electrobun has no minimum-size option: restore the minimum when the user shrinks the window.
+win.on("resize", () => {
+	const fixed = clampToMin(win.getSize(), MIN_WINDOW_SIZE);
+	if (fixed) win.setSize(fixed.width, fixed.height);
 });
 
 console.log("OptiTools started");

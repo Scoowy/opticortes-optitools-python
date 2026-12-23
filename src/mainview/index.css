@@ -1,30 +1,63 @@
 @import "tailwindcss";
 
-/* Design tokens. Dark values switch automatically with the OS theme. */
-@theme {
-	--color-brand: #0f766e;
-	--color-brand-dark: #115e59;
-	--color-page: #f4f6f8;
-	--color-surface: #ffffff;
-	--color-surface-alt: #eceff3;
-	--color-line: #d5dbe3;
-	--color-ink: #16202c;
-	--color-muted: #5b6776;
+/* Design tokens. Base palette from the OptiTools logo:
+   #202021 / #f1f3f5 / #979b9f (greys), #21d3d9 (cyan), #bc1421 (red).
+   - brand: cyan used as a FILL (always with dark text on top).
+   - accent: cyan used as TEXT/icons/borders (darker on light backgrounds for contrast).
+   - cut: red used as a FILL for the cut piece (white text on top).
+   Every themed token is light-dark(<light>, <dark>). `color-scheme` picks the side:
+   the OS by default, or the user's choice through data-theme (see theme.ts). */
+:root {
+	color-scheme: light dark;
+}
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-brand: #14b8a6;
-		--color-brand-dark: #0f9d8f;
-		--color-page: #0f141a;
-		--color-surface: #18202a;
-		--color-surface-alt: #202a36;
-		--color-line: #2c3846;
-		--color-ink: #e8edf3;
-		--color-muted: #9aa7b6;
-	}
+@theme {
+	--color-brand: #21d3d9;
+	--color-brand-dark: #17aeb4;
+	--color-on-brand: #202021;
+	--color-on-cut: #ffffff;
+	--color-cut: #bc1421;
+
+	--color-accent: light-dark(#0b7a80, #21d3d9);
+	--color-cut-dark: light-dark(#8f0f19, #ff7a85);
+	--color-page: light-dark(#f1f3f5, #161617);
+	--color-surface: light-dark(#ffffff, #202021);
+	--color-surface-alt: light-dark(#e6e9ec, #2a2b2d);
+	--color-line: light-dark(#d3d7db, #38393c);
+	--color-ink: light-dark(#202021, #f1f3f5);
+	--color-muted: light-dark(#62666b, #979b9f);
+	--color-board: light-dark(#c9cdd1, #3d4044);
+	--color-board-grain: light-dark(#a9adb2, #4b4f54);
+	--color-board-edge: light-dark(#7b8086, #979b9f);
+	--color-sidebar: light-dark(#202021, #0f0f10);
+	--color-sidebar-ink: #f1f3f5;
 }
 
 body {
-	font-family: "Segoe UI", system-ui, sans-serif;
+	font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Hide native number spinners; the unit label sits there instead. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+input[type="number"] {
+	-moz-appearance: textfield;
+}
+
+@keyframes fade-in {
+	from { opacity: 0; transform: translateY(4px); }
+	to { opacity: 1; transform: none; }
+}
+.fade-in {
+	animation: fade-in 160ms ease-out;
 }

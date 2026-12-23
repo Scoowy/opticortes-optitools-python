@@ -23,7 +23,7 @@ export function AboutDialog({ version, author, onClose }: Props) {
 				<p className="mt-1 text-sm text-muted">{author}</p>
 				<button
 					onClick={onClose}
-					className="mt-5 rounded-lg bg-brand px-5 py-2 font-medium text-white hover:bg-brand-dark"
+					className="mt-5 rounded-lg bg-brand px-5 py-2 font-medium text-on-brand hover:bg-brand-dark"
 				>
 					Cerrar
 				</button>

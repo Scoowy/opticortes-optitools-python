@@ -2,51 +2,31 @@ type NumberFieldProps = {
 	id: string;
 	label: string;
 	value: string;
-	onChange?: (value: string) => void;
-	readOnly?: boolean;
+	onChange: (value: string) => void;
 	unit?: string;
 	max?: number;
 };
 
-export function NumberField({
-	id,
-	label,
-	value,
-	onChange,
-	readOnly = false,
-	unit,
-	max,
-}: NumberFieldProps) {
+/** Narrow on purpose: values never exceed ~8 digits. */
+export function NumberField({ id, label, value, onChange, unit, max }: NumberFieldProps) {
 	return (
-		<div className="flex flex-col gap-1">
-			<label htmlFor={id} className="text-sm font-medium text-muted">
+		<div className="flex w-32 flex-col gap-1">
+			<label htmlFor={id} className="text-[11px] font-semibold uppercase tracking-wide text-muted">
 				{label}
+				{unit ? <span className="font-normal normal-case"> ({unit})</span> : null}
 			</label>
-			<div className="flex items-center gap-2">
-				{readOnly ? (
-					<input
-						id={id}
-						type="text"
-						value={value}
-						readOnly
-						tabIndex={-1}
-						className="w-full rounded-lg border border-line bg-surface-alt px-3 py-2 text-lg font-semibold text-ink tabular-nums"
-					/>
-				) : (
-					<input
-						id={id}
-						type="number"
-						inputMode="decimal"
-						min={0}
-						max={max}
-						step="any"
-						value={value}
-						onChange={(e) => onChange?.(e.target.value)}
-						className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-lg text-ink tabular-nums focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
-					/>
-				)}
-				{unit ? <span className="w-8 text-sm text-muted">{unit}</span> : null}
-			</div>
+			<input
+				id={id}
+				type="number"
+				inputMode="decimal"
+				min={0}
+				max={max}
+				step="any"
+				value={value}
+				placeholder="0"
+				onChange={(e) => onChange(e.target.value)}
+				className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-base tabular-nums text-ink transition-colors placeholder:text-muted/50 hover:border-accent/60 focus:border-accent focus:outline-none focus:ring-4 focus:ring-brand/30"
+			/>
 		</div>
 	);
 }
